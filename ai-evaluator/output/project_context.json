@@ -1,0 +1,337 @@
+{
+  "packages": [
+    {
+      "name": "com.apex.payment",
+      "class_count": 1,
+      "classes": [
+        "PaymentManagementApplication"
+      ]
+    },
+    {
+      "name": "com.apex.payment.client",
+      "class_count": 1,
+      "classes": [
+        "CommunicationClient"
+      ]
+    },
+    {
+      "name": "com.apex.payment.client.impl",
+      "class_count": 1,
+      "classes": [
+        "CommunicationClientImpl"
+      ]
+    },
+    {
+      "name": "com.apex.payment.controller",
+      "class_count": 1,
+      "classes": [
+        "PaymentController"
+      ]
+    },
+    {
+      "name": "com.apex.payment.dto",
+      "class_count": 2,
+      "classes": [
+        "PaymentCreateRequest",
+        "PaymentResponse"
+      ]
+    },
+    {
+      "name": "com.apex.payment.entity",
+      "class_count": 4,
+      "classes": [
+        "Payment",
+        "PaymentItem",
+        "PaymentPlan",
+        "PaymentStatus"
+      ]
+    },
+    {
+      "name": "com.apex.payment.gateway",
+      "class_count": 1,
+      "classes": [
+        "PaymentGateway"
+      ]
+    },
+    {
+      "name": "com.apex.payment.gateway.impl",
+      "class_count": 1,
+      "classes": [
+        "MockPaymentGateway"
+      ]
+    },
+    {
+      "name": "com.apex.payment.repository",
+      "class_count": 1,
+      "classes": [
+        "PaymentRepository"
+      ]
+    },
+    {
+      "name": "com.apex.payment.service",
+      "class_count": 2,
+      "classes": [
+        "PaymentService",
+        "PaymentServiceTest"
+      ]
+    }
+  ],
+  "controllers": [
+    {
+      "class_name": "PaymentController",
+      "package": "com.apex.payment.controller",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\controller\\PaymentController.java",
+      "type": "class",
+      "annotations": [
+        "RestController"
+      ],
+      "summary": [
+        "PaymentResponse createPayment(@RequestBody PaymentCreateRequest request)",
+        "PaymentResponse getPayment(@PathVariable(\"id\") String id)"
+      ],
+      "endpoints": [
+        {
+          "http_method": "POST",
+          "path": "/payment",
+          "request_type": "PaymentCreateRequest",
+          "response_type": "PaymentResponse",
+          "method_name": "createPayment"
+        },
+        {
+          "http_method": "GET",
+          "path": "/payment/{id}",
+          "request_type": null,
+          "response_type": "PaymentResponse",
+          "method_name": "getPayment"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "class_name": "PaymentService",
+      "package": "com.apex.payment.service",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\service\\PaymentService.java",
+      "type": "class",
+      "annotations": [
+        "Service"
+      ],
+      "summary": [
+        "PaymentResponse createPayment(PaymentCreateRequest request)",
+        "PaymentResponse getPayment(String paymentId)"
+      ]
+    }
+  ],
+  "repositories": [
+    {
+      "class_name": "PaymentRepository",
+      "package": "com.apex.payment.repository",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\repository\\PaymentRepository.java",
+      "type": "interface",
+      "annotations": [],
+      "summary": []
+    }
+  ],
+  "entities": [
+    {
+      "class_name": "Payment",
+      "package": "com.apex.payment.entity",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\entity\\Payment.java",
+      "type": "class",
+      "annotations": [
+        "Entity",
+        "Table"
+      ],
+      "summary": [
+        "private Long id",
+        "private BigDecimal amount",
+        "private String currency",
+        "private String customerId",
+        "private String orderId",
+        "private PaymentStatus status",
+        "private List<PaymentItem> paymentItems",
+        "private PaymentPlan paymentPlan"
+      ]
+    },
+    {
+      "class_name": "PaymentItem",
+      "package": "com.apex.payment.entity",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\entity\\PaymentItem.java",
+      "type": "class",
+      "annotations": [
+        "Entity"
+      ],
+      "summary": [
+        "private Long id",
+        "private String itemName",
+        "private BigDecimal amount"
+      ]
+    },
+    {
+      "class_name": "PaymentPlan",
+      "package": "com.apex.payment.entity",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\entity\\PaymentPlan.java",
+      "type": "class",
+      "annotations": [
+        "Entity"
+      ],
+      "summary": [
+        "private Long id",
+        "private String planName",
+        "private Integer installments"
+      ]
+    },
+    {
+      "class_name": "PaymentStatus",
+      "package": "com.apex.payment.entity",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\entity\\PaymentStatus.java",
+      "type": "enum",
+      "annotations": [],
+      "summary": [
+        "INITIATED",
+        "PENDING",
+        "SUCCESS",
+        "FAILED"
+      ]
+    }
+  ],
+  "dtos": [
+    {
+      "class_name": "PaymentCreateRequest",
+      "package": "com.apex.payment.dto",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\dto\\PaymentCreateRequest.java",
+      "type": "class",
+      "annotations": [],
+      "summary": [
+        "private BigDecimal amount",
+        "private String currency",
+        "private String customerId",
+        "private String orderId"
+      ]
+    },
+    {
+      "class_name": "PaymentResponse",
+      "package": "com.apex.payment.dto",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\dto\\PaymentResponse.java",
+      "type": "class",
+      "annotations": [],
+      "summary": [
+        "private String id",
+        "private BigDecimal amount",
+        "private String currency",
+        "private String status"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "class_name": "CommunicationClient",
+      "package": "com.apex.payment.client",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\client\\CommunicationClient.java",
+      "type": "interface",
+      "annotations": [],
+      "summary": [
+        "void sendPaymentSuccess(String paymentId)",
+        "void sendPaymentFailure(String paymentId)"
+      ]
+    },
+    {
+      "class_name": "CommunicationClientImpl",
+      "package": "com.apex.payment.client.impl",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\client\\impl\\CommunicationClientImpl.java",
+      "type": "class",
+      "annotations": [
+        "Component"
+      ],
+      "summary": [
+        "void sendPaymentSuccess(String paymentId)",
+        "void sendPaymentFailure(String paymentId)"
+      ]
+    }
+  ],
+  "gateways": [
+    {
+      "class_name": "MockPaymentGateway",
+      "package": "com.apex.payment.gateway.impl",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\gateway\\impl\\MockPaymentGateway.java",
+      "type": "class",
+      "annotations": [
+        "Component"
+      ],
+      "summary": [
+        "String processPayment(String paymentId, String amount)"
+      ]
+    },
+    {
+      "class_name": "PaymentGateway",
+      "package": "com.apex.payment.gateway",
+      "file_path": "src\\main\\java\\com\\apex\\payment\\gateway\\PaymentGateway.java",
+      "type": "interface",
+      "annotations": [],
+      "summary": [
+        "String processPayment(String paymentId, String amount)"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "class_name": "PaymentServiceTest",
+      "package": "com.apex.payment.service",
+      "file_path": "src\\test\\java\\com\\apex\\payment\\service\\PaymentServiceTest.java",
+      "type": "class",
+      "annotations": [],
+      "summary": [
+        "void testPaymentLifecycle()",
+        "void testPendingStatus()",
+        "void testSuccessStatus()",
+        "void testFailedStatus()"
+      ]
+    }
+  ],
+  "pom_xml": {
+    "group_id": "com.apex",
+    "artifact_id": "payment-management-service",
+    "version": "1.0.0-SNAPSHOT",
+    "parent_group_id": "com.apex",
+    "parent_artifact_id": "apex-platform",
+    "parent_version": "1.0.0-SNAPSHOT",
+    "java_version": "17",
+    "spring_boot_version": "3.3.5",
+    "spring_boot_version_source": "resolved from parent BOM property in C:\\Users\\Dhruv\\apex-platform\\pom.xml",
+    "dependencies": [
+      {
+        "group_id": "org.springframework.boot",
+        "artifact_id": "spring-boot-starter-web",
+        "version": null,
+        "scope": null
+      },
+      {
+        "group_id": "org.springframework.boot",
+        "artifact_id": "spring-boot-starter-data-jpa",
+        "version": null,
+        "scope": null
+      },
+      {
+        "group_id": "org.mariadb.jdbc",
+        "artifact_id": "mariadb-java-client",
+        "version": null,
+        "scope": "runtime"
+      },
+      {
+        "group_id": "org.springframework.boot",
+        "artifact_id": "spring-boot-starter-test",
+        "version": null,
+        "scope": "test"
+      }
+    ]
+  },
+  "application_properties": {
+    "spring.application.name": "payment-management-service",
+    "server.port": "8080",
+    "spring.datasource.url": "jdbc:mariadb://host.docker.internal:3306/apex_payment",
+    "spring.datasource.username": "root",
+    "spring.datasource.password": "",
+    "spring.jpa.hibernate.ddl-auto": "update",
+    "spring.jpa.show-sql": "true"
+  }
+}
